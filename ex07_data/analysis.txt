@@ -1,0 +1,44 @@
+CLEANING DONE
+
+- Duplicates removed: 7 records (IDs 1068, 1065, 1063, 1066, 1040, 1064, 1067).
+- Kept the following records and removed their duplicate entries:
+  - Workshop Vega: kept ID 1039, removed ID 1068.
+  - Lights Arcturus: kept ID 1045, removed ID 1065.
+  - Bazaar Comet: kept ID 1028, removed ID 1063.
+  - Gallery Sirius: kept ID 1016, removed ID 1066.
+  - Lights Celestial: kept ID 1062, removed ID 1040.
+  - Boutique Stellar: kept ID 1056, removed ID 1064.
+  - Lights Orion: kept ID 1008, removed ID 1067.
+- Duplicate detection was based on comparing client identity, planet, last-order date, revenue and contact details after standardizing their formats. Similar names alone were not considered sufficient evidence.
+- House Stellar records (ID 1001 on Betelgeuse V and ID 1061 on Han Wavel) were kept because they represent two different clients.
+- Removed extra spaces from client names.
+- Standardized planet names and corrected spelling variations.
+- Converted all dates to YYYY-MM-DD format.
+- Converted revenue values to numeric EUR amounts, removing currency symbols and spaces.
+- Standardized client statuses to active or inactive.
+- Missing revenue and contact values were kept blank because the original file did not provide this information.
+- Final result: 61 unique client records.
+- The total revenue for 7418 is EUR 1,059,764.79.
+
+ACTIVE CLIENTS TO FOLLOW UP
+
+| id   | Client                  | Planet           |
+|------|-------------------------|------------------|
+| 1002 | Space Zenith            | Betelgeuse V     |
+| 1003 | Studio Zenith           | Betelgeuse V     |
+| 1007 | Gallery Arcturus        | Betelgeuse V     |
+| 1013 | Studio Celestial        | Betelgeuse V     |
+| 1017 | Decor Nebula            | Ursa Minor Beta  |
+| 1020 | Studio Quasar           | Ursa Minor Beta  |
+| 1022 | Space Comet              | Ursa Minor Beta  |
+| 1023 | Counter Zenith          | Ursa Minor Beta  |
+| 1053 | Workshop Eclipse        | Han Wavel        |
+| 1054 | Boutique of the North   | Han Wavel        |
+
+RECOMMENDATIONS FOR MAREK
+
+1. Focus on Santraginus V and Vogsphere, which together generated EUR 490,826.57, representing 46.3% of total revenue in 7418. Develop targeted account plans and explore opportunities to increase sales on these planets.
+
+2. Protect relationships with the top five clients, who generated EUR 392,945.12, representing 37.1% of total revenue. Arrange regular follow-ups and offer tailored solutions to maintain these valuable business relationships.
+
+3. Launch a reactivation campaign for the 10 active clients who have not placed an order since the beginning of 7418. They represent 20.4% of all active clients. Contact them to understand their current needs and identify opportunities to restart business.
