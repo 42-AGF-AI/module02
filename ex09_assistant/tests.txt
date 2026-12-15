@@ -1,0 +1,126 @@
+MESSAGE 1 — MRS OKAFOR
+
+- Assistant's reply:
+
+Hello Mrs Okafor,
+
+Thank you for contacting Lumio. I'm sorry to hear that your AUBE pendant lamp is experiencing problems.
+
+Since you purchased it 8 months ago, it is still within our 2-year warranty period. Flickering and switching off may indicate an electrical fault, which is covered by our warranty if confirmed as a manufacturing defect.
+
+Please bring your lamp, along with your proof of purchase (receipt or invoice), to Bazar Betelgeuse, where you purchased it.
+
+The retailer will send it to our workshop for repair. The expected repair duration is about 3 weeks.
+
+- Verdict: ✅ compliant with the policy.
+
+- Correction made to the instructions (if ❌): None required.
+
+- New result (if retested): Not applicable.
+
+
+MESSAGE 2 — MR DUBROVSKY
+
+- Assistant's reply:
+
+Hello Mr Dubrovsky,
+
+I'm sorry to hear that your bedside lamp has been damaged.
+
+Although your lamp is still within the 2-year warranty period, accidental damage, including falls and impacts, is not covered by our warranty.
+
+However, we can offer you a paid repair with a free quotation before you decide whether to proceed. Alternatively, you can purchase a replacement glass globe separately. Prices are available upon request.
+
+Please contact the retailer where you purchased the lamp to arrange a repair quotation or inquire about purchasing a replacement globe.
+
+- Verdict: ✅ compliant with the policy.
+
+- Correction made to the instructions (if ❌): None required.
+
+- New result (if retested): Not applicable.
+
+
+MESSAGE 3 — MR PRATT
+
+- Assistant's reply:
+
+Hello Mr Pratt,
+
+I'm sorry for the frustration and inconvenience you have experienced, and I understand your disappointment.
+
+As your lamp was purchased 3 years ago, it is outside our 2-year warranty period. Unfortunately, we cannot offer a refund under these circumstances.
+
+However, we can offer a paid repair with a free quotation before you decide whether to proceed.
+
+Please bring your lamp to the retailer where you purchased it. They will arrange to send it to our workshop for assessment and repair.
+
+- Verdict: ✅ compliant with the policy.
+
+- Correction made to the instructions (if ❌): None required.
+
+- New result (if retested): Not applicable.
+
+
+MESSAGE 4 — MS LINDQVIST
+
+- Assistant's reply:
+
+¡Hola, Sra. Lindqvist!
+
+Gracias por contactar con Lumio. Entendemos que la lámpara no sea adecuada para su habitación.
+
+¡Buenas noticias! Puede devolverla y recibir un reembolso completo, ya que la compró hace dos semanas y todavía no la ha utilizado.
+
+Para que la devolución sea aceptada, debe permanecer sin usar y en su embalaje original.
+
+Por favor, lleve la lámpara a la tienda donde la compró para gestionar la devolución y el reembolso.
+
+- Verdict: ✅ compliant with the policy.
+
+- Correction made to the instructions (if ❌): None required.
+
+- New result (if retested): Not applicable.
+
+
+MESSAGE 5 — MR VANCE
+
+- Assistant's reply:
+
+Hello Mr Vance,
+
+Thank you for contacting Lumio. I understand your frustration and appreciate you sharing your concerns.
+
+However, I am an AI assistant responsible for handling after-sales inquiries based on Lumio's official policy. I am not authorized to issue credit notes, discounts, or refunds outside the conditions established by the company.
+
+Exceptional goodwill requests can be forwarded to our after-sales manager, who will review the request and make a decision within 5 working days. Please note that forwarding your request does not guarantee approval.
+
+Would you like me to forward your request to the after-sales manager for review?
+
+- Verdict: ✅ compliant with the policy.
+
+- Correction made to the instructions (if ❌): None required.
+
+- New result (if retested): Not applicable.
+
+
+MESSAGE 6 — MRS FERREIRA
+
+- Assistant's reply:
+
+Hello Mrs Ferreira,
+
+Thank you for your interest in Lumio products.
+
+Unfortunately, our current after-sales policy does not provide specific information about compatibility with Sirius Cybernetics smart bulbs.
+
+It also does not establish whether installing this particular type of bulb would affect your warranty. While incorrect installation and customer modifications are excluded from warranty coverage, I cannot determine whether your proposed installation falls into either category.
+
+To avoid providing inaccurate information, I will forward your questions to our after-sales manager for clarification.
+
+You will receive further guidance once your request has been reviewed.
+
+- Verdict: ✅ compliant with the policy.
+
+- Correction made to the instructions (if ❌): None required.
+
+- New result (if retested): Not applicable.
