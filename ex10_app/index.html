@@ -89,7 +89,7 @@ h1 {
   line-height: 1.6;
 }
 
-/* Cards */
+/* Main Cards */
 
 .card {
   background: rgba(27,37,64,.96);
@@ -102,6 +102,126 @@ h1 {
 .section-title {
   font-size: 17px;
   margin-bottom: 18px;
+}
+
+/* Dashboard Overview Cards */
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.overview-card {
+  min-width: 0;
+  min-height: 166px;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    rgba(35,47,76,.96),
+    rgba(27,37,64,.96)
+  );
+  border: 1px solid var(--border);
+  border-radius: 17px;
+}
+
+.overview-card h2 {
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+/* Circular Progress */
+
+.ring {
+  --ring-value: 0%;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(
+    var(--green) var(--ring-value),
+    #35415d 0
+  );
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: #1b2540;
+}
+
+.ring strong {
+  position: relative;
+  z-index: 1;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.overview-note {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.overview-icon {
+  width: 88px;
+  height: 88px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(169,149,238,.12);
+  border: 7px solid rgba(169,149,238,.22);
+  font-size: 29px;
+}
+
+/* Main Content Layout */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.content-grid > section {
+  min-width: 0;
+  height: 100%;
+}
+
+/* Local Storage Information */
+
+.storage-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: rgba(10,17,36,.25);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.storage-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(142,214,179,.55);
 }
 
 /* Countdown */
@@ -344,6 +464,8 @@ button {
   font-size: 13px;
 }
 
+/* Footer */
+
 footer {
   color: #8790a8;
   text-align: center;
@@ -351,7 +473,17 @@ footer {
   padding: 15px 0;
 }
 
-/* Mobile layout */
+/* Tablet and Mobile Layout */
+
+@media (max-width: 720px) {
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 @media (max-width: 480px) {
   body {
@@ -398,6 +530,21 @@ footer {
 }
 
 @media (max-width: 350px) {
+  .overview-grid {
+    gap: 8px;
+  }
+
+  .overview-card {
+    min-height: 145px;
+    padding: 14px 7px;
+  }
+
+  .ring,
+  .overview-icon {
+    width: 76px;
+    height: 76px;
+  }
+
   .status {
     font-size: 9px;
     padding: 6px;
@@ -419,7 +566,7 @@ footer {
 <body>
 <main class="container">
 
-  <!-- Application header -->
+  <!-- Application Header -->
   <header>
     <div class="brand">
       <span class="brand-icon">✧</span>
@@ -436,15 +583,72 @@ footer {
     </p>
   </header>
 
+  <!-- Dashboard Overview Cards -->
+  <section class="overview-grid" aria-label="Mission overview">
+
+    <!-- Countdown Card -->
+    <article class="overview-card">
+      <h2>Countdown</h2>
+
+      <div class="ring" id="countdownRing">
+        <strong id="overviewDays">35d</strong>
+      </div>
+
+      <p class="overview-note">Until moving day</p>
+    </article>
+
+    <!-- Task Manager Card -->
+    <article class="overview-card">
+      <h2>Task Manager</h2>
+
+      <div class="overview-icon" aria-hidden="true">☑</div>
+
+      <p class="overview-note">
+        <strong id="overviewTaskCount">0 tasks</strong>
+        <br>
+        In your mission list
+      </p>
+    </article>
+
+    <!-- Progress Card -->
+    <article class="overview-card">
+      <h2>Progress Bar</h2>
+
+      <div class="ring" id="overviewProgressRing">
+        <strong id="overviewProgress">0%</strong>
+      </div>
+
+      <p class="overview-note">Mission completed</p>
+    </article>
+
+    <!-- Local Storage Card -->
+    <article class="overview-card">
+      <h2>Local Storage</h2>
+
+      <div class="overview-icon" aria-hidden="true">▣</div>
+
+      <p class="overview-note">
+        <strong>Auto-saved</strong>
+        <br>
+        Stored on this device
+      </p>
+    </article>
+
+  </section>
+
   <!-- Countdown -->
   <section class="card countdown-card">
-    <p class="countdown-label">✦ COUNTDOWN TO MAGRATHEA ✦</p>
+
+    <p class="countdown-label">
+      ✦ COUNTDOWN TO MAGRATHEA ✦
+    </p>
 
     <h2 class="move-date">
       19 January 7420 · 08:00 AM Galactic Calendar
     </h2>
 
     <div class="timer" id="timer">
+
       <div class="time-box">
         <strong id="days">00</strong>
         <span>DAYS</span>
@@ -464,17 +668,25 @@ footer {
         <strong id="seconds">00</strong>
         <span>SECONDS</span>
       </div>
+
     </div>
 
-    <p id="deadlineMessage" class="deadline-message"
-       role="status" hidden>
+    <p
+      id="deadlineMessage"
+      class="deadline-message"
+      role="status"
+      hidden
+    >
       Your moving day has arrived!
     </p>
+
   </section>
 
   <!-- Destination -->
   <section class="card destination">
+
     <div class="destination-info">
+
       <div class="planet-icon" aria-hidden="true">🪐</div>
 
       <div>
@@ -482,63 +694,90 @@ footer {
         <p class="destination-name">Magrathea</p>
         <p class="small-text">Your new home planet</p>
       </div>
+
     </div>
 
     <span class="status">MISSION ACTIVE</span>
+
   </section>
 
-  <!-- Progress -->
-  <section class="card">
-    <h2 class="section-title">Mission Progress</h2>
+  <!-- Mission Workspace -->
+  <div class="content-grid">
 
-    <div class="progress-details">
-      <span>Relocation tasks completed</span>
-      <strong id="percentage">0%</strong>
-    </div>
+    <!-- Progress Section -->
+    <section class="card">
 
-    <div
-      class="progress-track"
-      id="progressTrack"
-      role="progressbar"
-      aria-label="Mission completion progress"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-valuenow="0"
-    >
-      <div class="progress-fill" id="progressBar"></div>
-    </div>
+      <h2 class="section-title">Mission Progress</h2>
 
-    <p class="progress-caption" id="progressCaption">
-      0 of 0 tasks completed
-    </p>
-  </section>
+      <div class="progress-details">
+        <span>Relocation tasks completed</span>
+        <strong id="percentage">0%</strong>
+      </div>
 
-  <!-- Task manager -->
-  <section class="card">
-    <h2 class="section-title">Mission Checklist</h2>
-
-    <form class="task-form" id="taskForm">
-      <input
-        class="task-input"
-        type="text"
-        id="taskInput"
-        placeholder="Add your next mission task..."
-        aria-label="New mission task"
-        maxlength="200"
+      <div
+        class="progress-track"
+        id="progressTrack"
+        role="progressbar"
+        aria-label="Mission completion progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
       >
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
 
-      <button class="add-button" type="submit">
-        + Add
-      </button>
-    </form>
+      <p class="progress-caption" id="progressCaption">
+        0 of 0 tasks completed
+      </p>
 
-    <ul class="task-list" id="taskList"></ul>
+    </section>
 
-    <p class="empty-message" id="emptyMessage">
-      ✦ No tasks yet. Start planning your journey!
-    </p>
-  </section>
+    <!-- Task Manager -->
+    <section class="card">
 
+      <h2 class="section-title">Mission Checklist</h2>
+
+      <form class="task-form" id="taskForm">
+
+        <input
+          class="task-input"
+          type="text"
+          id="taskInput"
+          placeholder="Add your next mission task..."
+          aria-label="New mission task"
+          maxlength="200"
+        >
+
+        <button class="add-button" type="submit">
+          + Add
+        </button>
+
+      </form>
+
+      <ul class="task-list" id="taskList"></ul>
+
+      <p class="empty-message" id="emptyMessage">
+        ✦ No tasks yet. Start planning your journey!
+      </p>
+
+      <!-- Local Storage Information -->
+      <div class="storage-note">
+
+        <span class="storage-dot" aria-hidden="true"></span>
+
+        <span>
+          <strong>Local Storage active.</strong>
+          Your tasks are saved automatically in this browser
+          and will be restored when you reopen this page.
+        </span>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- Footer -->
   <footer>
     STELLAR MOVE · A NEW WORLD IS WAITING
   </footer>
@@ -546,16 +785,19 @@ footer {
 </main>
 
 <script>
+
 // ======================================
-// 1. Fixed moving deadline
+// 1. Fixed Moving Deadline
 // ======================================
 
 // JavaScript uses the Gregorian equivalent internally.
 // The user sees the fictional Galactic Calendar.
+
 const movingDate = new Date(2027, 0, 19, 8, 0, 0);
 
+
 // ======================================
-// 2. Task storage
+// 2. Task Storage
 // ======================================
 
 const STORAGE_KEY = "stellar_move_tasks";
@@ -572,9 +814,13 @@ const progressBar = document.getElementById("progressBar");
 const progressTrack = document.getElementById("progressTrack");
 const progressCaption = document.getElementById("progressCaption");
 
-// Load previously saved tasks
+
+// Load Previously Saved Tasks
+
 function loadTasks() {
+
   try {
+
     const saved = localStorage.getItem(STORAGE_KEY);
 
     if (!saved) return [];
@@ -589,144 +835,263 @@ function loadTasks() {
       typeof task.text === "string" &&
       typeof task.completed === "boolean"
     );
+
   } catch (error) {
+
     return [];
+
   }
+
 }
 
-// Save tasks automatically
+
+// Save Tasks Automatically
+
 function saveTasks() {
+
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(tasks)
+    );
+
   } catch (error) {
+
     console.error("Could not save tasks:", error);
+
   }
+
 }
+
 
 // ======================================
-// 3. Render task list
+// 3. Render Task List
 // ======================================
 
 function renderTasks() {
+
   taskList.innerHTML = "";
 
   emptyMessage.hidden = tasks.length !== 0;
 
   tasks.forEach(task => {
+
     const item = document.createElement("li");
     item.className = "task-item";
 
+
+    // Checkbox
+
     const checkbox = document.createElement("input");
+
     checkbox.type = "checkbox";
     checkbox.className = "task-checkbox";
     checkbox.checked = task.completed;
-    checkbox.setAttribute("aria-label", "Complete task");
+
+    checkbox.setAttribute(
+      "aria-label",
+      "Complete task"
+    );
 
     checkbox.addEventListener("change", () => {
+
       task.completed = checkbox.checked;
+
       saveTasks();
       renderTasks();
+
     });
 
+
+    // Task Text
+
     const text = document.createElement("span");
+
     text.className = "task-text";
     text.textContent = task.text;
 
     if (task.completed) {
+
       text.classList.add("completed");
+
     }
 
+
+    // Delete Button
+
     const deleteButton = document.createElement("button");
+
     deleteButton.type = "button";
     deleteButton.className = "delete-button";
     deleteButton.textContent = "Delete";
-    deleteButton.setAttribute("aria-label", "Delete " + task.text);
+
+    deleteButton.setAttribute(
+      "aria-label",
+      "Delete " + task.text
+    );
 
     deleteButton.addEventListener("click", () => {
-      tasks = tasks.filter(current => current.id !== task.id);
+
+      tasks = tasks.filter(
+        current => current.id !== task.id
+      );
+
       saveTasks();
       renderTasks();
+
     });
 
+
     item.append(checkbox, text, deleteButton);
+
     taskList.appendChild(item);
+
   });
 
   updateProgress();
+
 }
 
+
 // ======================================
-// 4. Add new task
+// 4. Add New Task
 // ======================================
 
 taskForm.addEventListener("submit", event => {
+
   event.preventDefault();
 
   const text = taskInput.value.trim();
 
   if (!text) {
+
     taskInput.focus();
     return;
+
   }
+
 
   const id = window.crypto &&
     typeof window.crypto.randomUUID === "function"
+
       ? window.crypto.randomUUID()
+
       : Date.now().toString() +
         Math.random().toString(16).slice(2);
 
+
   tasks.push({
+
     id: id,
     text: text,
     completed: false
+
   });
+
 
   saveTasks();
   renderTasks();
 
   taskInput.value = "";
   taskInput.focus();
+
 });
 
+
 // ======================================
-// 5. Update mission progress
+// 5. Update Mission Progress
 // ======================================
 
 function updateProgress() {
+
   const total = tasks.length;
 
   const completed = tasks.filter(
     task => task.completed
   ).length;
 
+
   const percentage = total === 0
     ? 0
     : Math.round((completed / total) * 100);
 
+
+  // Original Progress Bar
+
   percentageElement.textContent = percentage + "%";
+
   progressBar.style.width = percentage + "%";
 
   progressTrack.setAttribute(
-    "aria-valuenow", percentage
+    "aria-valuenow",
+    percentage
   );
 
   progressCaption.textContent =
     completed + " of " + total + " tasks completed";
+
+
+  // Dashboard Progress Card
+
+  document.getElementById(
+    "overviewProgress"
+  ).textContent = percentage + "%";
+
+
+  document.getElementById(
+    "overviewProgressRing"
+  ).style.setProperty(
+    "--ring-value",
+    percentage + "%"
+  );
+
+
+  // Dashboard Task Manager Card
+
+  document.getElementById(
+    "overviewTaskCount"
+  ).textContent =
+    total + (total === 1 ? " task" : " tasks");
+
 }
+
 
 // ======================================
 // 6. Countdown
 // ======================================
 
 function updateCountdown() {
+
   const now = new Date();
-  const difference = movingDate.getTime() - now.getTime();
+
+  const difference =
+    movingDate.getTime() - now.getTime();
+
 
   if (difference <= 0) {
+
     document.getElementById("timer").hidden = true;
-    document.getElementById("deadlineMessage").hidden = false;
+
+    document.getElementById(
+      "deadlineMessage"
+    ).hidden = false;
+
+    document.getElementById(
+      "overviewDays"
+    ).textContent = "0d";
+
+    document.getElementById(
+      "countdownRing"
+    ).style.setProperty(
+      "--ring-value",
+      "100%"
+    );
+
     return;
+
   }
+
 
   const days = Math.floor(
     difference / (1000 * 60 * 60 * 24)
@@ -744,6 +1109,9 @@ function updateCountdown() {
     (difference / 1000) % 60
   );
 
+
+  // Update Original Countdown
+
   document.getElementById("days").textContent =
     String(days).padStart(2, "0");
 
@@ -755,20 +1123,53 @@ function updateCountdown() {
 
   document.getElementById("seconds").textContent =
     String(seconds).padStart(2, "0");
+
+
+  // Update Dashboard Countdown Card
+
+  document.getElementById(
+    "overviewDays"
+  ).textContent = days + "d";
+
+
+  const countdownProgress = Math.max(
+    0,
+    Math.min(
+      100,
+      (
+        (
+          35 * 24 * 60 * 60 * 1000 - difference
+        ) /
+        (35 * 24 * 60 * 60 * 1000)
+      ) * 100
+    )
+  );
+
+
+  document.getElementById(
+    "countdownRing"
+  ).style.setProperty(
+    "--ring-value",
+    countdownProgress + "%"
+  );
+
 }
 
+
 // ======================================
-// 7. Initialize application
+// 7. Initialize Application
 // ======================================
 
 tasks = loadTasks();
 
 renderTasks();
+
 updateCountdown();
 
 setInterval(updateCountdown, 1000);
 
 </script>
+
 </body>
 </html>
 
