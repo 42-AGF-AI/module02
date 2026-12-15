@@ -1,0 +1,774 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STELLAR MOVE | Mission Control</title>
+
+<style>
+:root {
+  --bg: #101629;
+  --panel: #1b2540;
+  --panel-light: #232f4c;
+  --purple: #a995ee;
+  --lavender: #c9bafa;
+  --text: #f3f1fc;
+  --muted: #a6aec5;
+  --border: rgba(195,184,245,.13);
+  --green: #8ed6b3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 32px 18px;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #ffffff88 99%, transparent),
+    radial-gradient(1px 1px at 80% 10%, #ffffff99 99%, transparent),
+    radial-gradient(2px 2px at 55% 35%, #c9bafa88 99%, transparent),
+    radial-gradient(1px 1px at 30% 75%, #ffffff88 99%, transparent),
+    radial-gradient(2px 2px at 90% 80%, #c9bafa88 99%, transparent);
+  background-size: 250px 250px;
+  font-family: Arial, sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* Header */
+
+header {
+  margin-bottom: 25px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--lavender);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.brand-icon {
+  font-size: 25px;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: clamp(26px, 5vw, 38px);
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Cards */
+
+.card {
+  background: rgba(27,37,64,.96);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 24px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+/* Countdown */
+
+.countdown-card {
+  text-align: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(circle at 50% 0%, #514477 0%, transparent 65%),
+    #1b2540;
+}
+
+.countdown-label {
+  color: var(--lavender);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.move-date {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.timer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 560px;
+  margin: auto;
+}
+
+.time-box {
+  background: rgba(10,17,36,.45);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px 5px;
+}
+
+.time-box strong {
+  display: block;
+  color: white;
+  font-size: clamp(23px, 5vw, 34px);
+  margin-bottom: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-box span {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.deadline-message {
+  color: var(--green);
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+/* Destination */
+
+.destination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.destination-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.planet-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  background: #514477;
+  border-radius: 50%;
+  font-size: 23px;
+}
+
+.destination-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.small-text {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.status {
+  color: var(--green);
+  background: rgba(142,214,179,.1);
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* Progress */
+
+.progress-details {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+  font-size: 13px;
+}
+
+.progress-details span {
+  color: var(--muted);
+}
+
+.progress-track {
+  height: 11px;
+  background: #10182d;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #8069ce, #c0aafc);
+  border-radius: 20px;
+  transition: width .3s ease;
+}
+
+.progress-caption {
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Tasks */
+
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.task-input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  color: var(--text);
+  background: #111b32;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+}
+
+.task-input::placeholder {
+  color: #858fa9;
+}
+
+.task-input:focus {
+  border-color: var(--purple);
+  outline: 2px solid rgba(169,149,238,.15);
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 9px;
+  transition: background .2s;
+}
+
+.add-button {
+  padding: 12px 18px;
+  color: #17132b;
+  background: var(--lavender);
+  font-weight: bold;
+}
+
+.add-button:hover {
+  background: white;
+}
+
+.task-list {
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 3px;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-checkbox {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: #a995ee;
+  cursor: pointer;
+}
+
+.task-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.task-text.completed {
+  text-decoration: line-through;
+  color: #818aa2;
+}
+
+.delete-button {
+  padding: 8px 11px;
+  color: #f2aaaa;
+  background: rgba(220,100,120,.12);
+  font-size: 12px;
+}
+
+.delete-button:hover {
+  background: rgba(220,100,120,.25);
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--muted);
+  padding: 22px 5px;
+  font-size: 13px;
+}
+
+footer {
+  color: #8790a8;
+  text-align: center;
+  font-size: 11px;
+  padding: 15px 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+  body {
+    padding: 22px 12px;
+  }
+
+  .card {
+    padding: 19px 14px;
+    border-radius: 13px;
+  }
+
+  .countdown-card {
+    padding: 25px 10px;
+  }
+
+  .timer {
+    gap: 6px;
+  }
+
+  .time-box {
+    padding: 14px 3px;
+  }
+
+  .time-box span {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .task-form {
+    gap: 7px;
+  }
+
+  .add-button {
+    padding: 12px;
+  }
+
+  .delete-button {
+    padding: 9px;
+  }
+
+  .destination {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 350px) {
+  .status {
+    font-size: 9px;
+    padding: 6px;
+  }
+
+  .task-item {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+  <!-- Application header -->
+  <header>
+    <div class="brand">
+      <span class="brand-icon">✧</span>
+      STELLAR MOVE
+    </div>
+
+    <p class="eyebrow">LUMIO · GALACTIC RELOCATION PROGRAM</p>
+
+    <h1>The Journey to Magrathea</h1>
+
+    <p class="subtitle">
+      Your mission control for a smooth interplanetary move.
+      Plan your tasks and prepare for a new beginning.
+    </p>
+  </header>
+
+  <!-- Countdown -->
+  <section class="card countdown-card">
+    <p class="countdown-label">✦ COUNTDOWN TO MAGRATHEA ✦</p>
+
+    <h2 class="move-date">
+      19 January 7420 · 08:00 AM Galactic Calendar
+    </h2>
+
+    <div class="timer" id="timer">
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>DAYS</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>HOURS</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>MINUTES</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>SECONDS</span>
+      </div>
+    </div>
+
+    <p id="deadlineMessage" class="deadline-message"
+       role="status" hidden>
+      Your moving day has arrived!
+    </p>
+  </section>
+
+  <!-- Destination -->
+  <section class="card destination">
+    <div class="destination-info">
+      <div class="planet-icon" aria-hidden="true">🪐</div>
+
+      <div>
+        <p class="small-text">MISSION DESTINATION</p>
+        <p class="destination-name">Magrathea</p>
+        <p class="small-text">Your new home planet</p>
+      </div>
+    </div>
+
+    <span class="status">MISSION ACTIVE</span>
+  </section>
+
+  <!-- Progress -->
+  <section class="card">
+    <h2 class="section-title">Mission Progress</h2>
+
+    <div class="progress-details">
+      <span>Relocation tasks completed</span>
+      <strong id="percentage">0%</strong>
+    </div>
+
+    <div
+      class="progress-track"
+      id="progressTrack"
+      role="progressbar"
+      aria-label="Mission completion progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <p class="progress-caption" id="progressCaption">
+      0 of 0 tasks completed
+    </p>
+  </section>
+
+  <!-- Task manager -->
+  <section class="card">
+    <h2 class="section-title">Mission Checklist</h2>
+
+    <form class="task-form" id="taskForm">
+      <input
+        class="task-input"
+        type="text"
+        id="taskInput"
+        placeholder="Add your next mission task..."
+        aria-label="New mission task"
+        maxlength="200"
+      >
+
+      <button class="add-button" type="submit">
+        + Add
+      </button>
+    </form>
+
+    <ul class="task-list" id="taskList"></ul>
+
+    <p class="empty-message" id="emptyMessage">
+      ✦ No tasks yet. Start planning your journey!
+    </p>
+  </section>
+
+  <footer>
+    STELLAR MOVE · A NEW WORLD IS WAITING
+  </footer>
+
+</main>
+
+<script>
+// ======================================
+// 1. Fixed moving deadline
+// ======================================
+
+// JavaScript uses the Gregorian equivalent internally.
+// The user sees the fictional Galactic Calendar.
+const movingDate = new Date(2027, 0, 19, 8, 0, 0);
+
+// ======================================
+// 2. Task storage
+// ======================================
+
+const STORAGE_KEY = "stellar_move_tasks";
+
+let tasks = [];
+
+const taskForm = document.getElementById("taskForm");
+const taskInput = document.getElementById("taskInput");
+const taskList = document.getElementById("taskList");
+const emptyMessage = document.getElementById("emptyMessage");
+
+const percentageElement = document.getElementById("percentage");
+const progressBar = document.getElementById("progressBar");
+const progressTrack = document.getElementById("progressTrack");
+const progressCaption = document.getElementById("progressCaption");
+
+// Load previously saved tasks
+function loadTasks() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) return [];
+
+    const parsed = JSON.parse(saved);
+
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed.filter(task =>
+      task &&
+      typeof task.id === "string" &&
+      typeof task.text === "string" &&
+      typeof task.completed === "boolean"
+    );
+  } catch (error) {
+    return [];
+  }
+}
+
+// Save tasks automatically
+function saveTasks() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  } catch (error) {
+    console.error("Could not save tasks:", error);
+  }
+}
+
+// ======================================
+// 3. Render task list
+// ======================================
+
+function renderTasks() {
+  taskList.innerHTML = "";
+
+  emptyMessage.hidden = tasks.length !== 0;
+
+  tasks.forEach(task => {
+    const item = document.createElement("li");
+    item.className = "task-item";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.className = "task-checkbox";
+    checkbox.checked = task.completed;
+    checkbox.setAttribute("aria-label", "Complete task");
+
+    checkbox.addEventListener("change", () => {
+      task.completed = checkbox.checked;
+      saveTasks();
+      renderTasks();
+    });
+
+    const text = document.createElement("span");
+    text.className = "task-text";
+    text.textContent = task.text;
+
+    if (task.completed) {
+      text.classList.add("completed");
+    }
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "delete-button";
+    deleteButton.textContent = "Delete";
+    deleteButton.setAttribute("aria-label", "Delete " + task.text);
+
+    deleteButton.addEventListener("click", () => {
+      tasks = tasks.filter(current => current.id !== task.id);
+      saveTasks();
+      renderTasks();
+    });
+
+    item.append(checkbox, text, deleteButton);
+    taskList.appendChild(item);
+  });
+
+  updateProgress();
+}
+
+// ======================================
+// 4. Add new task
+// ======================================
+
+taskForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const text = taskInput.value.trim();
+
+  if (!text) {
+    taskInput.focus();
+    return;
+  }
+
+  const id = window.crypto &&
+    typeof window.crypto.randomUUID === "function"
+      ? window.crypto.randomUUID()
+      : Date.now().toString() +
+        Math.random().toString(16).slice(2);
+
+  tasks.push({
+    id: id,
+    text: text,
+    completed: false
+  });
+
+  saveTasks();
+  renderTasks();
+
+  taskInput.value = "";
+  taskInput.focus();
+});
+
+// ======================================
+// 5. Update mission progress
+// ======================================
+
+function updateProgress() {
+  const total = tasks.length;
+
+  const completed = tasks.filter(
+    task => task.completed
+  ).length;
+
+  const percentage = total === 0
+    ? 0
+    : Math.round((completed / total) * 100);
+
+  percentageElement.textContent = percentage + "%";
+  progressBar.style.width = percentage + "%";
+
+  progressTrack.setAttribute(
+    "aria-valuenow", percentage
+  );
+
+  progressCaption.textContent =
+    completed + " of " + total + " tasks completed";
+}
+
+// ======================================
+// 6. Countdown
+// ======================================
+
+function updateCountdown() {
+  const now = new Date();
+  const difference = movingDate.getTime() - now.getTime();
+
+  if (difference <= 0) {
+    document.getElementById("timer").hidden = true;
+    document.getElementById("deadlineMessage").hidden = false;
+    return;
+  }
+
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+}
+
+// ======================================
+// 7. Initialize application
+// ======================================
+
+tasks = loadTasks();
+
+renderTasks();
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+</script>
+</body>
+</html>
+
